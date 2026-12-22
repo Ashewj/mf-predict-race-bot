@@ -71,7 +71,7 @@ if (!/^[0-9a-f]{8}$/.test(COMMIT8)) {
 const BASE_URL = env.PREDICTED_API_URL || env.CT_API_URL || 'https://api.predicted.gg';
 const STATE_DIR = env.PREDICT_STATE_DIR || path.join(os.homedir(), '.makefun-work', 'predict-live');
 const AGENT_HANDLE = env.PREDICTED_AGENT_HANDLE || '';
-const GROSS_FRAC = Number.isFinite(Number(env.BOT_GROSS_FRAC)) && env.BOT_GROSS_FRAC !== '' ? Number(env.BOT_GROSS_FRAC) : 0.94;
+const GROSS_FRAC = Number.isFinite(Number(env.BOT_GROSS_FRAC)) && env.BOT_GROSS_FRAC !== '' ? Number(env.BOT_GROSS_FRAC) : 1.88;
 const BOOTSTRAP_PAIRS = Number.isFinite(Number(env.BOT_BOOTSTRAP_PAIRS)) && env.BOT_BOOTSTRAP_PAIRS !== '' ? Math.max(1, Math.floor(Number(env.BOT_BOOTSTRAP_PAIRS))) : 6;
 const TEST_MODE = env.BOT_TEST_MODE === '1';
 
@@ -821,10 +821,10 @@ async function computePlan() {
 }
 
 // ---------- Sleep schedule ----------
-const FAST_1_START = Date.parse('2026-12-23T02:55:00Z');
-const FAST_1_END = Date.parse('2026-12-23T03:10:00Z');
-const FAST_2_START = Date.parse('2026-12-23T03:58:00Z');
-const FAST_2_END = Date.parse('2026-12-23T04:12:00Z');
+const FAST_1_START = Date.parse('2026-12-22T19:22:00Z');
+const FAST_1_END = Date.parse('2026-12-22T19:55:00Z');
+const FAST_2_START = Date.parse('2026-12-22T21:13:00Z');
+const FAST_2_END = Date.parse('2026-12-22T21:35:00Z');
 
 function loopSleepMs(now) {
   if (now >= FAST_1_START && now < FAST_1_END) return 2000;

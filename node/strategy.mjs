@@ -1,14 +1,14 @@
 // Pure strategy module: no imports, no I/O, no clocks, no randomness.
 
-export const WINDOW_START_MS = Date.parse('2026-12-22T12:00:00Z');
+export const WINDOW_START_MS = Date.parse('2026-12-21T21:15:00Z');
 export const SPLIT_AT_MS = Date.parse('2026-12-23T00:00:00Z');
-export const PLAN_FROM_MS = Date.parse('2026-12-23T02:55:00Z');
-export const ENTER_AT_MS = Date.parse('2026-12-23T03:00:08Z');
-export const ENTRY_CUTOFF_MS = Date.parse('2026-12-23T03:07:00Z');
-export const EXIT_AT_MS = Date.parse('2026-12-23T04:00:08Z');
-export const EXIT_CUTOFF_MS = Date.parse('2026-12-23T04:09:00Z');
-export const WINDOW_END_MS = Date.parse('2026-12-23T12:00:00Z');
-export const PLAN_BAR_OPEN_SEC = Math.floor(Date.parse('2026-12-23T02:00:00Z') / 1000);
+export const PLAN_FROM_MS = Date.parse('2026-12-22T19:25:00Z');
+export const ENTER_AT_MS = Date.parse('2026-12-22T19:35:00Z');
+export const ENTRY_CUTOFF_MS = Date.parse('2026-12-22T19:50:00Z');
+export const EXIT_AT_MS = Date.parse('2026-12-22T21:30:00Z');
+export const EXIT_CUTOFF_MS = Date.parse('2026-12-22T21:35:00Z');
+export const WINDOW_END_MS = Date.parse('2026-12-22T21:15:00Z');
+export const PLAN_BAR_OPEN_SEC = Math.floor(Date.parse('2026-12-22T18:00:00Z') / 1000);
 export const PLAN_BAR_PREV_OPEN_SEC = PLAN_BAR_OPEN_SEC - 3600;
 
 export const L8_SYMBOLS = [
@@ -17,13 +17,15 @@ export const L8_SYMBOLS = [
 ];
 
 export const DOWN_BASKET = [
-  { symbol: 'NIGHT-USD', weight: 0.6 },
-  { symbol: 'SOL-USD', weight: 0.4 },
+  { symbol: 'ALGO-USD', weight: 0.45 },
+  { symbol: 'XMR-USD', weight: 0.30 },
+  { symbol: 'DOGE-USD', weight: 0.25 },
 ];
 
 export const UP_BASKET = [
-  { symbol: 'HYPE-USD', weight: 0.55 },
-  { symbol: 'ENA-USD', weight: 0.45 },
+  { symbol: 'ALGO-USD', weight: 0.40 },
+  { symbol: 'STRK-USD', weight: 0.35 },
+  { symbol: 'DOGE-USD', weight: 0.25 },
 ];
 
 export function krakenPair(symbol) {

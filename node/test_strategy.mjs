@@ -91,16 +91,28 @@ test('chooseRegime boundary at 0', () => {
 });
 
 test('basketFor returns fresh copies with exact weights', () => {
-  assert.deepEqual(s.basketFor('down'), [{ symbol: 'NIGHT-USD', weight: 0.6 }, { symbol: 'SOL-USD', weight: 0.4 }]);
-  assert.deepEqual(s.basketFor('up'), [{ symbol: 'HYPE-USD', weight: 0.55 }, { symbol: 'ENA-USD', weight: 0.45 }]);
-  assert.deepEqual(s.basketFor('anything'), [{ symbol: 'HYPE-USD', weight: 0.55 }, { symbol: 'ENA-USD', weight: 0.45 }]);
+  assert.deepEqual(s.basketFor('down'), [
+    { symbol: 'ALGO-USD', weight: 0.45 },
+    { symbol: 'XMR-USD', weight: 0.30 },
+    { symbol: 'DOGE-USD', weight: 0.25 },
+  ]);
+  assert.deepEqual(s.basketFor('up'), [
+    { symbol: 'ALGO-USD', weight: 0.40 },
+    { symbol: 'STRK-USD', weight: 0.35 },
+    { symbol: 'DOGE-USD', weight: 0.25 },
+  ]);
+  assert.deepEqual(s.basketFor('anything'), [
+    { symbol: 'ALGO-USD', weight: 0.40 },
+    { symbol: 'STRK-USD', weight: 0.35 },
+    { symbol: 'DOGE-USD', weight: 0.25 },
+  ]);
   const a = s.basketFor('down');
   const b = s.basketFor('down');
   assert.notEqual(a, b);
   assert.notEqual(a[0], b[0]);
   a[0].weight = 99;
-  assert.equal(s.DOWN_BASKET[0].weight, 0.6);
-  assert.equal(s.basketFor('down')[0].weight, 0.6);
+  assert.equal(s.DOWN_BASKET[0].weight, 0.45);
+  assert.equal(s.basketFor('down')[0].weight, 0.45);
 });
 
 test('phaseAt boundaries', () => {
@@ -117,15 +129,15 @@ test('phaseAt boundaries', () => {
 });
 
 test('timestamp constants and PLAN_BAR_OPEN_SEC', () => {
-  assert.equal(s.WINDOW_START_MS, Date.parse('2026-12-22T12:00:00Z'));
+  assert.equal(s.WINDOW_START_MS, Date.parse('2026-12-21T21:15:00Z'));
   assert.equal(s.SPLIT_AT_MS, Date.parse('2026-12-23T00:00:00Z'));
-  assert.equal(s.PLAN_FROM_MS, Date.parse('2026-12-23T02:55:00Z'));
-  assert.equal(s.ENTER_AT_MS, Date.parse('2026-12-23T03:00:08Z'));
-  assert.equal(s.ENTRY_CUTOFF_MS, Date.parse('2026-12-23T03:07:00Z'));
-  assert.equal(s.EXIT_AT_MS, Date.parse('2026-12-23T04:00:08Z'));
-  assert.equal(s.EXIT_CUTOFF_MS, Date.parse('2026-12-23T04:09:00Z'));
-  assert.equal(s.WINDOW_END_MS, Date.parse('2026-12-23T12:00:00Z'));
-  assert.equal(s.PLAN_BAR_OPEN_SEC, Math.floor(Date.parse('2026-12-23T02:00:00Z') / 1000));
+  assert.equal(s.PLAN_FROM_MS, Date.parse('2026-12-22T19:25:00Z'));
+  assert.equal(s.ENTER_AT_MS, Date.parse('2026-12-22T19:35:00Z'));
+  assert.equal(s.ENTRY_CUTOFF_MS, Date.parse('2026-12-22T19:50:00Z'));
+  assert.equal(s.EXIT_AT_MS, Date.parse('2026-12-22T21:30:00Z'));
+  assert.equal(s.EXIT_CUTOFF_MS, Date.parse('2026-12-22T21:35:00Z'));
+  assert.equal(s.WINDOW_END_MS, Date.parse('2026-12-22T21:15:00Z'));
+  assert.equal(s.PLAN_BAR_OPEN_SEC, Math.floor(Date.parse('2026-12-22T18:00:00Z') / 1000));
   assert.equal(s.PLAN_BAR_PREV_OPEN_SEC, s.PLAN_BAR_OPEN_SEC - 3600);
 });
 
