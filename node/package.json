@@ -1,0 +1,1 @@
+{"name":"mf-predict-race-bot","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node bot.mjs","test":"node --test test_strategy.mjs"}}
